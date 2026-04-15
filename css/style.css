@@ -1,0 +1,659 @@
+/* ===== Barevná paleta a základní nastavení ===== */
+:root {
+  --netflix-red: rgb(214, 28, 28);
+  --text-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Obecné prvky ===== */
+img {
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-white);
+  background: #000;
+  overflow-x: hidden;
+}
+
+/* ===== Hero sekce / úvod stránky ===== */
+.hero {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.82)),
+    url("../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 0;
+}
+
+/* ===== Horní černý navbar ===== */
+.top-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 32px;
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom: 1px solid transparent;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 150px;
+  max-width: 34vw;
+}
+
+/* ===== Tlačítka ===== */
+.register-btn,
+.start-btn,
+.more-movies-btn {
+  background: var(--netflix-red);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.register-btn {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border-radius: 4px;
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 16px 80px;
+}
+
+.content-box {
+  width: min(900px, 100%);
+}
+
+.content-box h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.3rem, 4vw, 4.3rem);
+  line-height: 1.12;
+  margin: 0 auto 10px;
+  max-width: 820px;
+  text-shadow: 0 2px 8px rgb(0, 0, 0);
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  margin: 10px 0;
+}
+
+.description {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 14px 0 16px;
+}
+
+/* ===== Formulář pro zadání e-mailu ===== */
+.signup-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.email-input {
+  width: min(440px, 100%);
+  padding: 16px 14px;
+  font-size: 1rem;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  background: rgb(0, 0, 0);
+  outline: none;
+}
+
+.email-input:focus {
+  border-color: #fff;
+}
+
+.start-btn {
+  padding: 14px 24px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.feedback {
+  min-height: 24px;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #ffb3b3;
+}
+
+.feedback.error {
+  color: #ffb3b3;
+}
+
+.feedback.success {
+  color: #4ade80;
+}
+
+/* ===== Sekce s výběrem filmů ===== */
+.movies-section {
+  background: #000;
+  padding: 40px 16px 90px;
+}
+
+.movies-container {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.movie-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000000;
+  box-shadow: 0 10px 25px rgb(0, 0, 0);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgb(0, 0, 0);
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.more-movies-btn {
+  margin-top: 28px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+/* ===== Footer ===== */
+.footer-section {
+  background: #000;
+  padding: 40px 16px 70px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 28px 40px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-link {
+  color: #ffffff;
+  font-size: 0.98rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ===== Tlačítko pro návrat nahoru ===== */
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+  z-index: 1000;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  color: var(--netflix-red);
+}
+
+/* ===== Stránka registrace ===== */
+.register-page {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgb(0, 0, 0), rgb(0, 0, 0)),
+    url("../images/movies-background.jpeg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+}
+
+.register-wrapper {
+  width: min(560px, 100%);
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.register-input {
+  width: 100%;
+  padding: 15px 12px;
+  border: 1px solid rgb(255, 255, 255);
+  background: rgb(0, 0, 0);
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.register-input::placeholder {
+  color: #ffffff73;
+}
+
+.register-input:focus {
+  border-color: #ffffff73;
+}
+
+.register-input.input-valid {
+  border-color: #4ade80;
+}
+
+.register-input.input-invalid {
+  border-color: var(--netflix-red);
+}
+
+.password-hint {
+  margin: -2px 0 4px;
+  color: #ffffff91;
+  font-size: 0.95rem;
+}
+
+.password-hint.error {
+  color: #ffb3b3;
+}
+
+.password-hint.success {
+  color: #4ade80;
+}
+
+.register-submit,
+.back-home {
+  border: none;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.register-submit {
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--netflix-red);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.back-home:hover {
+  background: var(--netflix-red);
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(82, 82, 82, 0.274);
+  color: #fff;
+}
+
+.register-message {
+  min-height: 24px;
+  margin-top: 8px;
+  color: #ffb3b3;
+  font-weight: 700;
+}
+
+.register-message.error {
+  color: #ffb3b3;
+}
+
+.register-message.success {
+  color: #4ade80;
+}
+
+/* ===== Stránka s galerií filmů ===== */
+.movies-page {
+  min-height: 100vh;
+  margin: 0;
+  background: #000;
+  color: #fff;
+  padding: 22px 20px 40px;
+}
+
+.movies-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.home-link {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--netflix-red);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.movies-filter {
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 2px solid var(--netflix-red);
+  border-radius: 4px;
+  background: #111;
+  color: #fff;
+}
+
+.movies-gallery {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.movies-gallery .movie-card {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(-2deg);
+}
+
+.movies-gallery .movie-card:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.movies-gallery .movie-card:hover {
+  transform: scale(1.03) rotate(0deg);
+  box-shadow: 0 10px 25px rgb(0, 0, 0);
+}
+
+.movies-gallery .movie-card img {
+  aspect-ratio: 2 / 3;
+}
+
+.page-note {
+  text-align: center;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+/* ===== Responzivní design ===== */
+@media (max-width: 768px) {
+  .top-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 120px;
+    max-width: 50vw;
+  }
+
+  .register-btn {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .hero-content {
+    padding: 32px 14px 56px;
+  }
+
+  .content-box {
+    width: 100%;
+  }
+
+  .content-box h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .signup-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .email-input,
+  .start-btn,
+  .register-submit,
+  .back-home,
+  .home-link,
+  .movies-filter {
+    width: 100%;
+  }
+
+  .start-btn {
+    font-size: 1.1rem;
+    padding: 14px 18px;
+  }
+
+  .movies-section,
+  .footer-section,
+  .movies-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .movies-page {
+    padding-top: 16px;
+    padding-bottom: 28px;
+  }
+
+  .movies-page-header {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .movies-grid,
+  .movies-gallery {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .movies-gallery .movie-card,
+  .movies-gallery .movie-card:nth-child(even),
+  .movies-gallery .movie-card:hover {
+    transform: none;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .register-page {
+    align-items: flex-start;
+    padding: 20px 12px;
+  }
+
+  .register-wrapper {
+    width: 100%;
+  }
+
+  .scroll-top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .top-nav {
+    padding: 10px 8px;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 96px;
+    max-width: 58vw;
+  }
+
+  .register-btn {
+    max-width: 180px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .hero-content {
+    padding: 24px 10px 40px;
+  }
+
+  .content-box h1 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 0.92rem;
+  }
+
+  .email-input,
+  .start-btn,
+  .register-input,
+  .register-submit,
+  .back-home,
+  .home-link,
+  .movies-filter {
+    font-size: 0.95rem;
+  }
+
+  .email-input,
+  .register-input {
+    padding: 12px 10px;
+  }
+
+  .start-btn,
+  .register-submit,
+  .more-movies-btn,
+  .home-link,
+  .back-home {
+    padding: 10px 12px;
+  }
+
+  .movies-section,
+  .footer-section,
+  .movies-page,
+  .register-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .movies-grid,
+  .movies-gallery {
+    max-width: 100%;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+  .footer-link {
+    font-size: 0.9rem;
+  }
+
+  .scroll-top-btn {
+    right: 10px;
+    bottom: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .movies-grid {
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
