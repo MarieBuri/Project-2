@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrace | Netflix CZ</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="register-page">
+    <div class="register-wrapper">
+      <form class="register-form" id="register-form">
+        <input
+          class="register-input"
+          id="first-name"
+          type="text"
+          placeholder="Křestní jméno"
+        />
+        <input
+          class="register-input"
+          id="last-name"
+          type="text"
+          placeholder="Příjmení"
+        />
+        <input
+          class="register-input"
+          id="login-email"
+          type="email"
+          placeholder="Přihlašovací email"
+          required
+        />
+        <input
+          class="register-input"
+          id="password"
+          type="password"
+          placeholder="Vaše heslo"
+        />
+        <input
+          class="register-input"
+          id="password-again"
+          type="password"
+          placeholder="Heslo znovu"
+        />
+        <p class="password-hint" id="password-hint">
+          Zadej stejné heslo do obou polí.
+        </p>
+        <button class="register-submit" type="submit">Odeslat</button>
+        <p class="register-message" id="register-message"></p>
+      </form>
+
+      <a class="back-home" href="index.html">← Zpět na hlavní stránku</a>
+    </div>
+
+    <script src="scripts/validation.js"></script>
+    <script src="scripts/register.js"></script>
+  </body>
+</html>
